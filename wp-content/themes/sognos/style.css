@@ -1,0 +1,529 @@
+/*
+Theme Name: Sognos
+Theme URI: https://www.brokenpony.club
+Description: Child theme for Hello Elementor.
+Author: Broken Pony Club
+Author URI: https://www.brokenpony.club
+Template: hello-elementor
+Version: 1.0.0
+Text Domain: sognos
+*/
+
+/* ========================
+   DESIGN TOKENS
+======================== */
+
+:root {
+  /* Colors */
+  --color-primary: #1e96fc;
+  --color-primary-hover: #1878ca;
+  --color-secondary: #4babfd;
+  --color-dark: #122348;
+  --color-text: #7a7a7a;
+  --color-border: #e7e9ec;
+  --color-bg-light: #f3f4f6;
+  --color-white: #ffffff;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 20px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 12px rgba(30, 150, 252, 0.2);
+  --shadow-md: 0 10px 25px rgba(18, 35, 72, 0.18);
+  --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.08);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ========================
+   GLOBAL BASE
+======================== */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--color-text);
+}
+
+p {
+  margin-bottom: 0;
+  margin-block-end: 0;
+}
+
+/* Avoid global transition abuse */
+a,
+button,
+.elementor-button {
+  transition: all 0.25s var(--ease);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ========================
+   BUTTON SYSTEM
+======================== */
+
+/* Works for BOTH Elementor cases */
+.elementor-button.btn-primary,
+.btn-primary .elementor-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 14px 24px;
+  border-radius: var(--radius-sm);
+
+  font-weight: 700;
+  text-decoration: none;
+
+  background: var(--color-primary);
+  color: var(--color-white);
+
+  width: 250px;
+}
+
+/* Hover */
+.elementor-button.btn-primary:hover,
+.btn-primary .elementor-button:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Secondary */
+.elementor-button.btn-secondary,
+.btn-secondary .elementor-button {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+.elementor-button.btn-secondary:hover,
+.btn-secondary .elementor-button:hover {
+  background: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* Outline */
+.elementor-button.btn-outline,
+.btn-outline .elementor-button {
+  background: var(--color-white);
+  color: var(--color-dark);
+  border: 1px solid var(--color-border);
+}
+
+.elementor-button.btn-outline:hover,
+.btn-outline .elementor-button:hover {
+  background: var(--color-bg-light);
+  transform: translateY(-2px);
+}
+
+/* Active */
+.elementor-button:active {
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+/* ========================
+   CARD SYSTEM
+======================== */
+
+.card {
+  background: #e7e9ec;
+  border-radius: var(--radius-md);
+  padding: 24px;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* Overlay */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ========================
+   SECTION SPACING
+======================== */
+
+.section {
+  padding: 100px 20px;
+}
+
+.section-sm {
+  padding: 60px 20px;
+}
+
+.section-lg {
+  padding: 140px 20px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 16px;
+  }
+
+  .section-sm {
+    padding: 40px 16px;
+  }
+
+  .section-lg {
+    padding: 80px 16px;
+  }
+}
+
+/* ========================
+   MICRO INTERACTIONS
+======================== */
+
+a:hover {
+  opacity: 0.85;
+}
+
+a.animated-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0%;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.3s ease;
+}
+
+a.animated-link:hover::after {
+  width: 100%;
+}
+
+/* ========================
+   SCROLL ANIMATIONS
+======================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s var(--ease);
+}
+
+.stagger.in-view > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================
+   WAVE ANIMATION
+======================== */
+
+/* ========================
+   WAVE ANIMATION
+======================== */
+
+.wave-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* wave layer */
+.wave-lines {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* content above waves */
+.wave-container > .e-con-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* SVG styling */
+.wave-lines svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wave-line {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  animation: waveFlow 6s ease-in-out infinite;
+}
+
+.wave-line.delay {
+  opacity: 0.5;
+  animation-delay: 2s;
+}
+
+.wave-line.slow {
+  opacity: 0.2;
+  animation-duration: 10s;
+}
+
+/* smooth morph */
+@keyframes waveFlow {
+  0% {
+    d: path("M0,150 C300,100 600,200 900,150 C1200,100 1500,200 1920,150");
+  }
+  50% {
+    d: path("M0,150 C300,200 600,100 900,150 C1200,200 1500,100 1920,150");
+  }
+  100% {
+    d: path("M0,150 C300,100 600,200 900,150 C1200,100 1500,200 1920,150");
+  }
+}
+
+/* ========================
+   HEADER
+======================== */
+.elementor-location-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+
+  background: rgba(255, 255, 255, 1);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid transparent;
+
+  transition:
+    transform 0.35s var(--ease),
+    padding 0.35s var(--ease),
+    background 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+
+.header-top {
+  filter: drop-shadow(0px 6px 10px rgba(18, 35, 72, 0.05));
+}
+
+.elementor-location-header .e-con-inner {
+  transition: padding 0.35s var(--ease);
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+}
+
+.elementor-location-header img {
+  transition: transform 0.35s var(--ease);
+}
+
+.elementor-location-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.elementor-location-header.is-hidden {
+  transform: translateY(-120%);
+}
+
+/* ========================
+   MEGA MENU WRAPPER
+======================== */
+
+.sognos-mega-wrapper {
+  position: fixed;
+  top: var(--mega-wrapper-top, 80px);
+  left: 0;
+  width: 100vw;
+  z-index: 998;
+}
+
+.sognos-mega-wrapper::after {
+  content: none;
+  width: 100%;
+  height: 350px;
+  position: absolute;
+  right: -80%;
+  top: 0;
+  background: #fff;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+
+.sognos-mega-wrapper.is-active::after {
+  content: "";
+  opacity: 1;
+}
+
+/* ========================
+   MEGA PANEL
+======================== */
+
+.mega-panel {
+  display: none;
+  width: 1280px !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  border-top: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+/* Override Elementor boxed container inner wrapper inside panels */
+.mega-panel > .e-con-inner {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+}
+
+.mega-panel.active {
+  display: flex;
+}
+
+/* ========================
+   MEGA LEFT PANEL
+======================== */
+
+.mega-left {
+  flex: 0 0 35%;
+  background: var(--color-dark);
+  color: var(--color-white);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+/* ========================
+   MEGA RIGHT PANEL
+======================== */
+
+.mega-right {
+  flex: 1;
+  background: var(--color-white);
+  padding: 48px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 40px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ========================
+   MEGA COLUMN
+======================== */
+
+.mega-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.mega-col h4 {
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+/* ========================
+   MEGA LINKS
+======================== */
+
+.mega-col a {
+  font-size: 14px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.mega-col a:hover {
+  color: var(--color-primary);
+}
+
+/* ========================
+   MEGA DIVIDER
+======================== */
+
+.mega-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 6px 0 10px;
+}
+
+/* ========================
+   MEGA PANEL FIX
+======================== */
+
+.mega-panel {
+  display: none !important;
+}
+
+.mega-panel.active {
+  display: flex !important;
+}
+
+/* ========================
+   NATIVE DROPDOWN SUPPRESS
+======================== */
+
+.menu-item-has-children > .sub-menu {
+  display: none !important;
+}
+
+/* ========================
+   MEGA MENU ACTIVE INDICATOR
+======================== */
+
+.has-mega.active-mega > a,
+.has-mega.active-mega > .elementor-item {
+  position: relative;
+}
+
+.has-mega.active-mega > a::after,
+.has-mega.active-mega > .elementor-item::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--color-primary);
+  border-radius: 2px;
+}

@@ -1,0 +1,414 @@
+/* ========================
+   HERO SLIDER ROOT
+======================== */
+
+.sognos-hero-slider {
+  --sognos-hero-min-height: 680px;
+  --sognos-global-bg-start: #f3f5f8;
+  --sognos-global-bg-end: #e7ebf2;
+  --sognos-global-button-bg: #122348;
+  --sognos-global-button-text: #ffffff;
+  --sognos-wave-primary: #ffffff;
+  --sognos-wave-secondary: #dfe8fb;
+  --sognos-wave-base-opacity: 0.55;
+  --sognos-panel-bg: transparent;
+  --sognos-overlay-bg: transparent;
+  --sognos-waves-visibility: 1;
+  --sognos-text-primary: #122348;
+  --sognos-text-secondary: rgba(18, 35, 72, 0.78);
+  --sognos-accent: #1e96fc;
+  --sognos-global-title-color: #122348;
+  --sognos-global-subtitle-color: #1e96fc;
+  --sognos-global-body-color: rgba(18, 35, 72, 0.78);
+  --sognos-nav-bg: rgba(255, 255, 255, 0.72);
+  --sognos-nav-border: rgba(18, 35, 72, 0.12);
+
+  position: relative;
+  overflow: hidden;
+  min-height: var(--sognos-hero-min-height);
+  background: transparent;
+  isolation: isolate;
+}
+
+/* ========================
+   SLIDE LAYOUT
+======================== */
+
+.sognos-hero-slider__track {
+  position: relative;
+  min-height: var(--sognos-hero-min-height);
+}
+
+.sognos-hero__slide {
+  --sognos-slide-bg-start: #f3f5f8;
+  --sognos-slide-bg-end: #e7ebf2;
+  --sognos-slide-title-color: #122348;
+  --sognos-slide-subtitle-color: #1e96fc;
+  --sognos-slide-body-color: rgba(18, 35, 72, 0.78);
+  --sognos-slide-button-bg: #122348;
+  --sognos-slide-button-text: #ffffff;
+  --sognos-slide-dot-color: #1e3666;
+  --sognos-slide-dot-active-color: #1e96fc;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(
+    180deg,
+    var(--sognos-slide-bg-start, var(--sognos-global-bg-start)) 0%,
+    var(--sognos-slide-bg-end, var(--sognos-global-bg-end)) 100%
+  );
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sognos-hero__slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--sognos-slide-overlay-bg, var(--sognos-overlay-bg));
+  background-image: var(--sognos-slide-overlay-image, none);
+  background-position: var(--sognos-slide-overlay-position, center center);
+  background-size: var(--sognos-slide-overlay-size, cover);
+  background-repeat: var(--sognos-slide-overlay-repeat, no-repeat);
+  opacity: var(--sognos-slide-overlay-opacity, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sognos-hero__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.sognos-hero__slide.is-leaving {
+  z-index: 1;
+  visibility: visible;
+}
+
+.sognos-hero__inner {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  width: min(1280px, 100%);
+  min-height: var(--sognos-hero-min-height);
+  margin: 0 auto;
+}
+
+.sognos-hero__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 620px;
+  padding: 0;
+  border-radius: 24px;
+  background: var(--sognos-slide-panel-bg, var(--sognos-panel-bg));
+}
+
+.sognos-hero__slide.is-align-center .sognos-hero__content {
+  margin-inline: auto;
+  text-align: center;
+  align-items: center;
+}
+
+.sognos-hero__slide.is-align-right .sognos-hero__content {
+  margin-left: auto;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.sognos-hero__logo {
+  display: inline-block;
+  width: auto;
+  max-width: 180px;
+  max-height: 44px;
+  margin-bottom: 18px;
+  object-fit: contain;
+}
+
+.sognos-hero__title,
+.sognos-hero__subtitle,
+.sognos-hero__body,
+.sognos-hero__button,
+.sognos-hero__image-wrap {
+  will-change: transform, opacity;
+}
+
+.sognos-hero__title {
+  margin: 0 0 14px;
+  color: var(
+    --sognos-slide-title-color,
+    var(--sognos-global-title-color, var(--sognos-text-primary))
+  ) !important;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.sognos-hero__subtitle {
+  margin: 0 0 18px;
+  color: var(
+    --sognos-slide-subtitle-color,
+    var(--sognos-global-subtitle-color, var(--sognos-accent))
+  ) !important;
+}
+
+.sognos-hero__body {
+  margin: 0 0 28px;
+  color: var(
+    --sognos-slide-body-color,
+    var(--sognos-global-body-color, var(--sognos-text-secondary))
+  ) !important;
+}
+
+.sognos-hero__body p:last-child {
+  margin-bottom: 0;
+}
+
+.sognos-hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 250px;
+  height: 45px;
+  padding: 14px 24px;
+  border-radius: 10px;
+  background: var(
+    --sognos-slide-button-bg,
+    var(--sognos-global-button-bg)
+  ) !important;
+  color: var(
+    --sognos-slide-button-text,
+    var(--sognos-global-button-text)
+  ) !important;
+  text-decoration: none;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.28s ease;
+}
+
+.sognos-hero__button:hover,
+.sognos-hero__button:focus-visible {
+  transform: translateY(-2px);
+  filter: saturate(1.08);
+}
+
+.sognos-hero__button:focus-visible,
+.sognos-hero__arrow:focus-visible,
+.sognos-hero__dot:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.sognos-hero__media {
+  position: relative;
+  z-index: 4;
+}
+
+.sognos-hero__image-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--sognos-slide-image-radius, 30px);
+  /* aspect-ratio: 4 / 3; */
+}
+
+.sognos-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ========================
+   NAVIGATION
+======================== */
+
+.sognos-hero__nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.sognos-hero__arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  order: 2;
+}
+
+.sognos-hero__arrow,
+.sognos-hero__dot {
+  border: 1px solid var(--sognos-nav-border);
+  background: var(--sognos-nav-bg);
+  backdrop-filter: blur(10px);
+}
+
+.sognos-hero__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: var(
+    --sognos-slide-title-color,
+    var(--sognos-global-title-color, var(--sognos-text-primary))
+  );
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease;
+}
+
+.sognos-hero__arrow:hover {
+  transform: translateY(-1px);
+}
+
+.sognos-hero__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  order: 1;
+}
+
+.sognos-hero__dot {
+  width: 26px;
+  height: 0;
+  padding: 0;
+  border-top: 6px solid var(--sognos-slide-dot-color, #1e3666);
+  border-right: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 999px;
+  background: transparent;
+  backdrop-filter: none;
+  opacity: 1;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.sognos-hero__dot[aria-selected="true"] {
+  transform: none;
+  border-top-color: var(--sognos-slide-dot-active-color, #1e96fc);
+}
+
+/* ========================
+   WAVE SYSTEM
+======================== */
+
+.sognos-hero__waves {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(36%, 250px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: var(--sognos-waves-visibility);
+  transition: opacity 0.45s ease;
+}
+
+.sognos-hero__waves-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 62%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+  opacity: 0.55;
+}
+
+.sognos-hero__waves-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sognos-hero__wave-path {
+  fill: none;
+  stroke: var(--sognos-wave-primary);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ========================
+   RESPONSIVE
+======================== */
+
+.sognos-hero-slider.is-stacked .sognos-hero__inner {
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding-bottom: 120px;
+}
+
+.sognos-hero-slider.is-stacked .sognos-hero__content,
+.sognos-hero-slider.is-stacked
+  .sognos-hero__slide.is-align-right
+  .sognos-hero__content,
+.sognos-hero-slider.is-stacked
+  .sognos-hero__slide.is-align-center
+  .sognos-hero__content {
+  max-width: none;
+  margin-inline: 0;
+  text-align: left;
+  align-items: flex-start;
+}
+
+.sognos-hero-slider.is-stacked .sognos-hero__waves {
+  height: 150px;
+}
+
+.sognos-hero-slider.is-stacked .sognos-hero__nav {
+  gap: 12px;
+}
+
+@media (max-width: 767px) {
+  .sognos-hero__inner {
+    padding: 24px 20px 110px;
+  }
+
+  .sognos-hero__title {
+    font-size: clamp(1.95rem, 10vw, 2.9rem);
+  }
+
+  .sognos-hero__subtitle {
+    font-size: clamp(1rem, 4.7vw, 1.2rem);
+  }
+
+  .sognos-hero__button {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .sognos-hero__nav {
+    gap: 12px;
+  }
+}
+
+/* ========================
+   REDUCED MOTION
+======================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sognos-hero__button,
+  .sognos-hero__arrow,
+  .sognos-hero__dot {
+    transition: none !important;
+  }
+}

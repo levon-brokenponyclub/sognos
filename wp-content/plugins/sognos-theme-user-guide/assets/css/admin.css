@@ -1,0 +1,224 @@
+/* ========================
+   ADMIN APP
+======================== */
+
+.stug-admin-app,
+.stug-search-page,
+.stug-viewer-page {
+  max-width: 1180px;
+}
+
+.stug-admin-app__hero,
+.stug-viewer-page__hero {
+  margin: 20px 0 0;
+}
+
+.stug-admin-app__hero h1,
+.stug-viewer-page__hero h1 {
+  margin-bottom: 6px;
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.stug-admin-app__subtitle {
+  margin: 0;
+  font-size: 16px;
+  color: #1e3a72;
+}
+
+.stug-admin-app__intro,
+.stug-viewer-page__summary {
+  max-width: 880px;
+  margin-top: 10px;
+  color: #4f5b6d;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.stug-admin-app__section {
+  margin-top: 28px;
+}
+
+.stug-admin-app__section h2,
+.stug-viewer-page__section h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.stug-admin-app__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.stug-admin-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.stug-admin-grid--actions {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.stug-admin-grid--guides {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.stug-admin-card,
+.stug-viewer-page__section,
+.stug-viewer-page__fallback-content {
+  background: #ffffff;
+  border: 1px solid #d8deea;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.stug-admin-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.stug-admin-card p,
+.stug-viewer-page__section p,
+.stug-viewer-page__fallback-content p {
+  margin: 0;
+  color: #4f5b6d;
+  line-height: 1.6;
+}
+
+.stug-admin-card a,
+.stug-admin-clear-filter,
+.stug-admin-category-link,
+.stug-viewer-page a {
+  color: #1e4f9e;
+  text-decoration: none;
+}
+
+.stug-admin-card a,
+.stug-admin-clear-filter {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.stug-admin-card a:hover,
+.stug-admin-card a:focus-visible,
+.stug-admin-clear-filter:hover,
+.stug-admin-clear-filter:focus-visible,
+.stug-admin-category-link:hover,
+.stug-admin-category-link:focus-visible,
+.stug-viewer-page a:hover,
+.stug-viewer-page a:focus-visible {
+  text-decoration: underline;
+}
+
+.stug-admin-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stug-admin-category-link {
+  border: 1px solid #c8d3e6;
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.stug-viewer-page__categories {
+  margin-top: 8px;
+  color: #4f5b6d;
+}
+
+.stug-viewer-page__sections {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+/* ========================
+   META BOXES
+======================== */
+
+.stug-meta-box {
+  display: grid;
+  gap: 16px;
+}
+
+.stug-meta-field {
+  display: grid;
+  gap: 8px;
+}
+
+.stug-meta-field__label {
+  font-weight: 600;
+}
+
+.stug-meta-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.stug-meta-field .description {
+  margin: 0;
+}
+
+/* ========================
+   SEARCH PAGE
+======================== */
+
+.stug-search-page__form {
+  margin: 16px 0 20px;
+}
+
+.stug-search-page .widefat td {
+  vertical-align: top;
+}
+
+.stug-search-page .widefat td strong {
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.stug-guides-table td {
+  vertical-align: top;
+}
+
+.stug-guides-table td strong {
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.stug-guide-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.stug-guide-actions .button {
+  margin: 0;
+}
+
+.stug-viewer-page__table-section {
+  margin-top: 24px;
+}
+
+/* ========================
+   RESPONSIVE
+======================== */
+
+@media (max-width: 760px) {
+  .stug-admin-app__hero h1,
+  .stug-viewer-page__hero h1 {
+    font-size: 26px;
+  }
+
+  .stug-admin-grid--actions,
+  .stug-admin-grid--guides {
+    grid-template-columns: 1fr;
+  }
+}

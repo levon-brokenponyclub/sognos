@@ -1,0 +1,55 @@
+# ========================
+# WordPress Core
+# ========================
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/xmlrpc.php
+/license.txt
+/readme.html
+
+# ========================
+# WordPress Config
+# ========================
+wp-config.php
+wp-config-sample.php
+
+# ========================
+# Uploads, Cache, Generated
+# ========================
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/backup-db/
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+
+# ========================
+# Third-Party Plugins (read-only)
+# ========================
+wp-content/plugins/elementor/
+wp-content/plugins/elementor-pro/
+wp-content/plugins/advanced-custom-fields/
+wp-content/plugins/advanced-custom-fields-pro/
+wp-content/plugins/image-optimization/
+
+# ========================
+# Third-Party Themes
+# ========================
+wp-content/themes/hello-elementor/
+
+# ========================
+# Logs & Debug
+# ========================
+debug.log
+*.log
+wp-content/debug.log
+
+# ========================
+# OS / Editor
+# ========================
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
